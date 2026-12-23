@@ -30,3 +30,9 @@ npm run check      # 型チェック（svelte-check）
 4. 「リセット」で盤面をやり直し（スコアは維持）。
 
 詳細な要件は [`spec.md`](./spec.md) を参照。
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
