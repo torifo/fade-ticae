@@ -2,9 +2,18 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="ticae — 最新の3手だけが残る、引き分けのない無限の三目並べ" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ticae — 消える三目並べ</title>
+    <meta name="description" content="ticae — それぞれの新しい3手だけが残る、引き分けのない無限の三目並べ" />
     <meta name="theme-color" content="#020617" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://torifo.github.io/fade-ticae/" />
+    <meta property="og:title" content="ticae — 消える三目並べ" />
+    <meta property="og:description" content="それぞれの新しい3手だけが残る、引き分けのない無限の三目並べ" />
+    <meta property="og:image" content="https://torifo.github.io/fade-ticae/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23818cf8' stroke-width='2.5'/%3E%3Cpath d='M18 18l6 6M24 18l-6 6' stroke='%23fb7185' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
@@ -12,12 +21,41 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* 盤面が出る前から地を暗くしておく（白く光らせない） */
+      html {
+        background: #020617;
+        color-scheme: dark;
+      }
+      /* 盤面が届くまでの案内。1 秒待っても出ないときだけ見せ、main が出たら隠す */
+      #boot {
+        margin: 40vh 1.25rem 0;
+        color: #cbd5e1;
+        text-align: center;
+        line-height: 1.8;
+        animation: boot 0.2s 1s both;
+      }
+      body:has(main) #boot {
+        display: none;
+      }
+      @keyframes boot {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>
+    <p id="boot">
+      盤面を用意しています。<br />
+      始まらないときは、通信を確かめて、<br />
+      ページを読み込み直してください。
+      <noscript><br />このゲームは JavaScript を有効にすると遊べます。</noscript>
+    </p>
   </body>
 </html>

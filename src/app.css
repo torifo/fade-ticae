@@ -3,7 +3,18 @@
 @theme {
   --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --animate-doomed: doomed 1.4s ease-in-out infinite;
+
+  /* 次に消えるマークの点滅 */
+  @keyframes doomed {
+    0%,
+    100% {
+      opacity: 0.9;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
 }
 
 html {
@@ -12,4 +23,62 @@ html {
 
 body {
   font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ボタンの形はここだけで決める。標準は文字 16px、小は text-sm を足す。高さはどちらも 46px */
+@utility btn {
+  @apply inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-2xl border px-5 text-base font-semibold transition duration-200 active:duration-75 motion-safe:active:scale-[0.97];
+}
+
+/* 盤のマーク。消える線と引く線が同じマスで重なってもずれないよう、重ねて置く */
+@utility mark {
+  @apply absolute inset-0 m-auto size-[48%] fill-none stroke-current;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* 色を OS に任せる表示（ハイコントラスト）でも、マークを地に沈ませない */
+@media (forced-colors: active) {
+  svg {
+    color: CanvasText;
+  }
+}
+
+/* 画面の縦の真ん中に置く。勝って「スコアもリセット」が増えても盤が動かないよう、
+   中身の高さ（盤のほかに 27rem）を決めて引き、余りは下に回す */
+.page {
+  padding-block: max(0.75rem, (100svh - 27rem - min(100vw - 2.5rem, 25.5rem)) / 2) 0.75rem;
+}
+
+/* 盤と「リセット」が最初の 1 画面に入る大きさまで */
+.board {
+  max-width: max(15rem, 100svh - 17rem);
+}
+
+/* 横向きのスマホ：盤を左、題名・手番・ボタン・スコアを右に並べる */
+@media (max-height: 500px) and (min-width: 600px) {
+  .page {
+    display: grid;
+    grid-template-columns: calc(100svh - 1.5rem) minmax(0, 24rem);
+    align-content: center;
+    gap: 0.5rem 2rem;
+    padding-block: 0.75rem;
+  }
+  .play {
+    display: contents;
+  }
+  .page > header,
+  .play > * {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .play > .board {
+    grid-area: 1 / 1 / span 7;
+    max-width: none;
+  }
 }
